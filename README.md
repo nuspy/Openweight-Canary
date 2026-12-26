@@ -1,13 +1,6 @@
-<!-- DRAFT — not published. Notes for Pluto:
-     - Robot-family banner placeholder below: canary/sentinel robot, same family as TaDaMoo.
-     - Install first, then mechanism / what you decide / honest state per feature.
-     - Claim discipline: evidence, never proof of absence. No vendor accused.
-     - Links malweight.com (site) and tadamoo.com (Basalt/TaDaMoo runtime preset).
--->
+<p align="center"><img src="assets/header-light.webp" width="100%" alt="Openweight Canary"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/vault.webp" width="420" alt="TaDaMoo robot family"></p>
-
-<p align="center"><b>Openweight Canary</b></p>
+# Openweight Canary
 
 <p align="center"><b>Your local model should not phone home. This checks whether it does.</b></p>
 
@@ -166,3 +159,6 @@ Working and usable today: document generation with control twins, chat and agent
 ---
 
 *Openweight Canary is part of a small solar system of local-first AI products by Andrea Taini — the harness is [TaDaMoo](https://tadamoo.com), this canary watches the models it runs. Site: [malweight.com](https://malweight.com).*
+
+---
+<p align="center"><sub>Part of the <a href="https://github.com/nuspy">nuspy</a> solar system · built by Andrea Taini, AI systems architect</sub></p>
