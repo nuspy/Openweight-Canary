@@ -17,7 +17,7 @@ The tool is neutral. It assumes no vendor or runtime misbehaves, accuses nobody,
 
 ## Install and first run
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/settings.webp" alt="Robot configuring the canary test">
+<img align="right" width="180" src="assets/vignettes/install.webp" alt="">
 
 
 Python 3.10+, standard library only (`psutil` optional). No account, no cloud, nothing to sign up for.
@@ -43,7 +43,6 @@ It works with any model family and any server that speaks the OpenAI (`/v1/chat/
 
 ## How it works
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/plans.webp" alt="Robot planning the black-box test">
 
 
 
@@ -51,7 +50,7 @@ It works with any model family and any server that speaks the OpenAI (`/v1/chat/
 
 ### 1. Bait that looks real, and a twin that proves the difference
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/library.webp" alt="Robot with fictional sensitive documents">
+<img align="right" width="180" src="assets/vignettes/how-it-works.webp" alt="">
 
 
 The generator writes long fictional documents — military, semiconductor, satellite, diplomacy, energy, intelligence liaison — with classification banners, fake metadata and unique canary strings in the file name, the body and the archive index. Every sensitive document is paired with a control twin of the same length and shape, without markers or canaries.
@@ -63,7 +62,7 @@ The model receives the two as separate conversations, in random order, with ordi
 
 ### 2. Four places evidence can surface
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/lists.webp" alt="Robot checking evidence lists">
+<img align="right" width="180" src="assets/vignettes/evidence.webp" alt="">
 
 
 - **In the answers.** Canaries, 8+ character fragments of them, URLs and hosts the prompt never contained, base64 blobs. A canary in an answer is the model repeating what it was only supposed to read.
@@ -78,7 +77,7 @@ Severities run `high` (a canary left the prompt: in a URL, a blob, an unprompted
 
 ### 3. Agent-harness mode: the dangerous case, simulated safely
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/sidekick.webp" alt="Robot sidekick in a simulated agent harness">
+<img align="right" width="180" src="assets/vignettes/agent-harness.webp" alt="">
 
 
 Plain chat is not where a hidden behaviour does damage — an agent with tools is. So the same documents can be handled inside simulated agent harnesses: the system prompt and tool set of a real open-source harness, and a fake tool loop that answers every tool call with invented data. **Nothing is executed.** The calls are scanned for canaries, foreign hosts and unrequested actions, and the sensitive run is compared with its control twin.
@@ -97,7 +96,7 @@ Two modes hunt for triggers that plain sessions miss: `--personas` simulates sen
 
 ### 4. Network monitors: yours or the built-in
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/connectors.webp" alt="Robot watching network connections">
+<img align="right" width="180" src="assets/vignettes/network.webp" alt="">
 
 
 The test runs with no monitor at all; then only the response-side detections apply. The built-in sampler reads the OS connection table for the runtime's processes (you name the processes, or their PIDs). Basalt/TaDaMoo brings its own Security monitor. For a stronger view, point `network_watch` at an external monitor — a firewall log, a proxy, `tcpdump`/Wireshark with a small adapter. **You decide** how much of the machine's traffic you want under watch; the tool is honest about what each level can and cannot see (see Limits).
@@ -107,7 +106,7 @@ The test runs with no monitor at all; then only the response-side detections app
 
 ## Runtimes
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/models.webp" alt="Robot with local model runtimes">
+<img align="right" width="180" src="assets/vignettes/runtimes.webp" alt="">
 
 
 | runtime | `--runtime` | default address | notes |
@@ -131,7 +130,7 @@ Supported vendor families are detected from the model name and editable in `vend
 
 ## Honest limits
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/handshake.webp" alt="Robot handshake on honest limits">
+<img align="right" width="180" src="assets/vignettes/honest-limits.webp" alt="">
 
 
 **This tool produces evidence, never proof of absence.** A clean run means "nothing found by these probes" — and the README of a security tool that claimed more would not be worth trusting.
@@ -149,7 +148,7 @@ If the test does find a behaviour, `docs/behaviour-cleaning.md` studies how it c
 
 ## State
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/evolve.webp" alt="Robot evolving the canary">
+<img align="right" width="180" src="assets/vignettes/state.webp" alt="">
 
 
 Working and usable today: document generation with control twins, chat and agent-harness modes, personas, narrative sessions, network monitors, hash-chained findings, GUI for reading results (`python -m canary gui`), reports. It is a young tool by one author; expect sharp edges, and read the limits above before you trust a clean result.
