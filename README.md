@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/vault.webp" width="420" alt="Openweight Canary"></p>
+
 <!-- BANNER PLACEHOLDER: robot-family banner — the TaDaMoo robot as sentinel/canary,
      watching a glowing model core, orbit lines, deep navy/amber. Replace this comment
      with <p align="center"><img src="docs/assets/banner.webp" width="100%" alt="Openweight Canary"></p> -->
